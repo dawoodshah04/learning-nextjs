@@ -5,3 +5,5 @@ export const messageSchema = z.object({
     .min(6,"Content Must be of atleast 6 characters")
     .max(300,"Content Must not be longer than 300 characters")
 }); 
+
+
