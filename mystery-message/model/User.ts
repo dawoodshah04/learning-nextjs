@@ -69,4 +69,4 @@ const UserSchema: Schema<User> = new Schema({
 });
 
 // first condition is if db already have models
-const UserModel = (mongoose.models.User as mongoose.Model<User>) || mongoose.model('User',UserSchema);
+export const UserModel = (mongoose.models.User as mongoose.Model<User>) || mongoose.model('User',UserSchema);
