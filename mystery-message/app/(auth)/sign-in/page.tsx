@@ -1,9 +1,21 @@
-import React from 'react'
+'use client'
 
-function page() {
+import { useSession, signIn, signOut } from "next-auth/react"
+
+export default function Component() {
+  const { data: session } = useSession()
+  if (session) {
+    return (
+      <>
+        Signed in as {session.user.email} <br />
+        <button onClick={() => signOut()}>Sign out</button>
+      </>
+    )
+  }
   return (
-    <div>Sign-In Page</div>
+    <>
+      Not signed in <br />
+      <button className="bg-orange-600 px-4 py-2 m-2 rounded "onClick={() => signIn()}>Sign in</button>
+    </>
   )
 }
-
-export default page
